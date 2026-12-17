@@ -227,11 +227,11 @@
     <div class="buystrip">
       <div>
         <h3>Ready for all 23 patterns?</h3> <!-- EDIT -->
-        <p>Skip the preview and get the full 53-page playbook at the founding coach price.</p> <!-- EDIT -->
+        <p id="bs-note">Skip the preview and get the full 53-page playbook at the founding coach price. Ends Sat, Dec 19 · 11:59pm CT.</p>
       </div>
       <div class="right">
-        <div class="price">$27 <s style="font-family:var(--mono);font-size:16px;color:var(--muted)">$47</s></div> <!-- EDIT -->
-        <a class="btn" href="https://buy.stripe.com/3cI00k6zo6F351K7Ct2ZO02">Get the playbook</a> <!-- EDIT -->
+        <div class="price" id="bs-price">$27 <s style="font-family:var(--mono);font-size:16px;color:var(--muted)">$47</s></div>
+        <a class="btn" id="bs-buy" href="https://buy.stripe.com/3cI00k6zo6F351K7Ct2ZO02">Get the playbook</a>
       </div>
     </div>
   </section>
@@ -243,5 +243,22 @@
     <span><a href="../../index.html">Playbooks</a></span>
   </div>
 </footer>
+<script>
+  // ============ PRICE SWITCH (edit only this block) ============
+  // Until SWITCH_AT this page shows the founding price. After it, the regular price and the new Stripe link.
+  // The page does not switch unless NEW_LINK is a real Stripe link.
+  var SWITCH_AT = new Date('2026-12-20T00:00:00-06:00'); // midnight Central, right after the Sat Dec 19 11:59pm deadline
+  var REGULAR_PRICE = 47;
+  var NEW_LINK = 'https://buy.stripe.com/5kQcN63nc0gFfGo3md2ZO0h';
+  // ==============================================================
+  (function(){
+    if (Date.now() < SWITCH_AT.getTime()) return;
+    if (!/^https:\/\/buy\.stripe\.com\//.test(NEW_LINK)) { if (window.console) console.warn('Price switch skipped: no valid Stripe link.'); return; }
+    var p = document.getElementById('bs-price'), b = document.getElementById('bs-buy'), n = document.getElementById('bs-note');
+    if (p) p.textContent = '$' + REGULAR_PRICE;
+    if (b) b.href = NEW_LINK;
+    if (n) n.textContent = 'Skip the preview and get the full 53-page playbook.';
+  })();
+</script>
 </body>
 </html>
