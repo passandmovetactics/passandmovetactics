@@ -6,7 +6,7 @@
 <!-- TEMPLATE: to make a preview page for another book, copy this folder to /preview/[book]/
      and edit every block marked  EDIT  below. -->
 <title>Free Preview: The Art of Rotations | Pass &amp; Move Tactics</title> <!-- EDIT -->
-<meta name="description" content="Read the first chapters of The Art of Rotations free. How to use positional rotations in a 4-3-3 to create a free man in every phase."> <!-- EDIT -->
+<meta name="description" content="Read the first chapters of The Art of Rotations free. How planned positional rotations create a free man in every phase."> <!-- EDIT -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -135,7 +135,7 @@
 
     <div>
       <div class="eyebrow">Free preview · The Art of Rotations</div> <!-- EDIT -->
-      <h1>Your 4-3-3 is easy to defend. <em>Until it rotates.</em></h1> <!-- EDIT -->
+      <h1>Your team is easy to defend. <em>Until it rotates.</em></h1> <!-- EDIT -->
       <p class="lede">Read the opening chapters free. See exactly how planned position swaps create a free man against any press, and run your first rotation at training this week.</p> <!-- EDIT -->
 
       <!-- EDIT: what's in the preview -->
@@ -205,7 +205,7 @@
     <div class="toc">
       <div class="free"><span class="n">01</span><span class="name"><b>Principles</b> <span>· Four advantages, three rules</span></span><span class="badge">In preview</span></div>
       <div class="locked"><span class="n">08</span><span class="name"><b>Rest defence</b> <span>· Rotate without being countered</span></span><span class="badge">Full book</span></div>
-      <div class="free"><span class="n">02</span><span class="name"><b>The 4-3-3 map</b> <span>· Numbers, lanes, lines</span></span><span class="badge">In preview</span></div>
+      <div class="free"><span class="n">02</span><span class="name"><b>The map</b> <span>· Numbers, lanes, lines</span></span><span class="badge">In preview</span></div>
       <div class="locked"><span class="n">09</span><span class="name"><b>Combinations</b> <span>· Six patterns</span></span><span class="badge">Full book</span></div>
       <div class="free"><span class="n">03</span><span class="name"><b>Rotation types</b> <span>· Six movements</span></span><span class="badge">In preview</span></div>
       <div class="locked"><span class="n">10</span><span class="name"><b>Matchups</b> <span>· Rotation by opponent</span></span><span class="badge">Full book</span></div>
@@ -224,11 +224,11 @@
     <div class="buystrip">
       <div>
         <h3>Ready for all 17 rotations?</h3> <!-- EDIT -->
-        <p>Skip the preview and get the full 36-page playbook at the founding coach price.</p> <!-- EDIT -->
+        <p id="bs-note">Skip the preview and get the full 36-page playbook at the founding coach price. Ends Sat, Dec 19 · 11:59pm CT.</p>
       </div>
       <div class="right">
-        <div class="price">$17 <s style="font-family:var(--mono);font-size:16px;color:var(--muted)">$37</s></div> <!-- EDIT -->
-        <a class="btn" href="https://buy.stripe.com/bJedRae1QaVj79S1e52ZO05">Get the playbook</a> <!-- EDIT -->
+        <div class="price" id="bs-price">$17 <s style="font-family:var(--mono);font-size:16px;color:var(--muted)">$37</s></div>
+        <a class="btn" id="bs-buy" href="https://buy.stripe.com/bJedRae1QaVj79S1e52ZO05">Get the playbook</a>
       </div>
     </div>
   </section>
@@ -240,5 +240,22 @@
     <span><a href="../../index.html">Playbooks</a></span>
   </div>
 </footer>
+<script>
+  // ============ PRICE SWITCH (edit only this block) ============
+  // Until SWITCH_AT this page shows the founding price. After it, the regular price and the new Stripe link.
+  // The page does not switch unless NEW_LINK is a real Stripe link.
+  var SWITCH_AT = new Date('2026-12-20T00:00:00-06:00'); // midnight Central, right after the Sat Dec 19 11:59pm deadline
+  var REGULAR_PRICE = 37;
+  var NEW_LINK = 'https://buy.stripe.com/4gMaEY0b0bZnam43md2ZO0f';
+  // ==============================================================
+  (function(){
+    if (Date.now() < SWITCH_AT.getTime()) return;
+    if (!/^https:\/\/buy\.stripe\.com\//.test(NEW_LINK)) { if (window.console) console.warn('Price switch skipped: no valid Stripe link.'); return; }
+    var p = document.getElementById('bs-price'), b = document.getElementById('bs-buy'), n = document.getElementById('bs-note');
+    if (p) p.textContent = '$' + REGULAR_PRICE;
+    if (b) b.href = NEW_LINK;
+    if (n) n.textContent = 'Skip the preview and get the full 36-page playbook.';
+  })();
+</script>
 </body>
 </html>
