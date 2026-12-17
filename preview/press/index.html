@@ -144,7 +144,7 @@
         <li>Man-orientation: the five marking rules</li>
         <li>The Lock: bait, lock and win the long ball</li>
         <li>The four-step matching method for any goal-kick shape</li>
-        <li>A full setup, fully diagrammed: your 4-3-3 against a 4-3-3</li>
+        <li>A full worked example, fully diagrammed: the matching method applied step by step</li>
         <li>The Curved Run drill to start teaching it</li>
       </ul>
 
@@ -223,11 +223,11 @@
     <div class="buystrip">
       <div>
         <h3>Ready to press every goal kick?</h3> <!-- EDIT -->
-        <p>Skip the preview and get the full 38-page playbook at the founding coach price.</p> <!-- EDIT -->
+        <p id="bs-note">Skip the preview and get the full 38-page playbook at the founding coach price. Ends Sat, Dec 19 · 11:59pm CT.</p>
       </div>
       <div class="right">
-        <div class="price">$17 <s style="font-family:var(--mono);font-size:16px;color:var(--muted)">$37</s></div> <!-- EDIT -->
-        <a class="btn" href="https://buy.stripe.com/eVqbJ26zo0gF0Luf4V2ZO04">Get the playbook</a> <!-- EDIT -->
+        <div class="price" id="bs-price">$17 <s style="font-family:var(--mono);font-size:16px;color:var(--muted)">$37</s></div>
+        <a class="btn" id="bs-buy" href="https://buy.stripe.com/eVqbJ26zo0gF0Luf4V2ZO04">Get the playbook</a>
       </div>
     </div>
   </section>
@@ -239,5 +239,22 @@
     <span><a href="../../index.html">Playbooks</a></span>
   </div>
 </footer>
+<script>
+  // ============ PRICE SWITCH (edit only this block) ============
+  // Until SWITCH_AT this page shows the founding price. After it, the regular price and the new Stripe link.
+  // The page does not switch unless NEW_LINK is a real Stripe link.
+  var SWITCH_AT = new Date('2026-12-20T00:00:00-06:00'); // midnight Central, right after the Sat Dec 19 11:59pm deadline
+  var REGULAR_PRICE = 37;
+  var NEW_LINK = 'https://buy.stripe.com/8x23cw2j88Nb3XG9KB2ZO0g';
+  // ==============================================================
+  (function(){
+    if (Date.now() < SWITCH_AT.getTime()) return;
+    if (!/^https:\/\/buy\.stripe\.com\//.test(NEW_LINK)) { if (window.console) console.warn('Price switch skipped: no valid Stripe link.'); return; }
+    var p = document.getElementById('bs-price'), b = document.getElementById('bs-buy'), n = document.getElementById('bs-note');
+    if (p) p.textContent = '$' + REGULAR_PRICE;
+    if (b) b.href = NEW_LINK;
+    if (n) n.textContent = 'Skip the preview and get the full 38-page playbook.';
+  })();
+</script>
 </body>
 </html>
